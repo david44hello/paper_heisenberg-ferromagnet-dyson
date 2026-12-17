@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeisenbergFerromagnet.nv_coupling_and_model_witnesses",
+    "HeisenbergFerromagnet.t01_dispersion_stiffness_and_3d_dyson_constants",
+    "HeisenbergFerromagnet.t02_exact_field_identity_bernoulli_schur",
+    "HeisenbergFerromagnet.t03_nonreversible_capacity_contraction_and_pointwise_comparison",
+    "HeisenbergFerromagnet.t04_gaussian_dispersion_and_ideal_magnon_asymptotics",
+    "HeisenbergFerromagnet.t05_thermodynamic_integration_and_internal_energy",
+    "HeisenbergFerromagnet.t06_lee_yang_cauchy_chebyshev_and_quadratic_fugacity",
+    "HeisenbergFerromagnet.t07_main_free_energy_bloch_dyson_and_susceptibility",
+    "HeisenbergFerromagnet.t08_collar_laplacian_isolated_corner_and_spherical_engines",
+    "HeisenbergFerromagnet.t09_spherical_law_lee_yang_zeros_and_langevin_crossover"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
