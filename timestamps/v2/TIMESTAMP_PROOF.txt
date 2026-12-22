@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-22 20:49:45 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: b69eb8101cd00f7b75968770addd6f9b651cca71ab6b9f7870aefddcd3fcca92
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-22 20:49:44 UTC (signed by DigiCert, serial 0x0A4830BB9335A64AEAB38CAFE11165E5; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981229 at 2026-12-22 21:34:03 UTC (block hash 000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 b69eb8101cd00f7b75968770addd6f9b651cca71ab6b9f7870aefddcd3fcca92) at 2026-12-22 20:49:44 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): heisenberg_ferromagnet_dyson_v2.pdf.tsr certifies heisenberg_ferromagnet_dyson_v2.pdf (SHA-256 20f1e532d7cb32e83b1284ee67ee0edf51c5e2127fea9380511c83f5271b1f03) at 2026-12-22 20:49:44 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b69eb8101cd00f7b75968770addd6f9b651cca71ab6b9f7870aefddcd3fcca92) — Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): heisenberg_ferromagnet_dyson_v2.pdf.ots certifies heisenberg_ferromagnet_dyson_v2.pdf (SHA-256 20f1e532d7cb32e83b1284ee67ee0edf51c5e2127fea9380511c83f5271b1f03) — Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b69eb8101cd00f7b75968770addd6f9b651cca71ab6b9f7870aefddcd3fcca92) — Confirmed in Bitcoin block #981229 at 2026-12-22 21:34:03 UTC (block 000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349).
+- OpenTimestamps (.ots): heisenberg_ferromagnet_dyson_v2.pdf.ots certifies heisenberg_ferromagnet_dyson_v2.pdf (SHA-256 20f1e532d7cb32e83b1284ee67ee0edf51c5e2127fea9380511c83f5271b1f03) — Confirmed in Bitcoin block #981229 at 2026-12-22 21:34:03 UTC (block 000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
