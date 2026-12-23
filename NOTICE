@@ -1,0 +1,36 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software of other libraries. They are licensed under the
+Apache License, Version 2.0. The license text is in the file LICENSE.
+
+1. The library openai/math (https://github.com/openai/math), commit
+   25d68c071b4859f800ddbe07a3d51f37830104d2.
+
+- lean/OAI/MathematicalPhysics/Heisenberg/: 127 files of its folder
+  lean/OAI/MathematicalPhysics/Heisenberg. Each file has two new lines at the top
+  that name the source, and the header of Lean's module system: the line
+  `module`, `public import` in place of `import`, and the line
+  `@[expose] public section`. Other changes: SpinCubeAverage.lean, SpinDirected.lean,
+  SpinAverageBoundary.lean and SpinAveragedKMS.lean have higher limits for Lean's
+  elaborator (maxHeartbeats, synthInstance.maxHeartbeats), because this library
+  uses Lean 4.35. The definitions and lemmas of Model.lean, up to those of the
+  nearest-neighbor Hamiltonian and its dynamics, moved to
+  lean/HeisenbergDyson/Definitions.lean, namespace OAI.Heisenberg, word for word.
+  RegistryChallenge.lean repeats them. The last file of the folder, with the main
+  theorem on long-range order, is not needed here and is left out.
+- lean/HeisenbergDyson/HullRoutes.lean adapts a proof of RoutedNetworks.lean, and
+  lean/HeisenbergDyson/KMSExists.lean adapts proofs of SpinExhaustion.lean,
+  SpinDeep.lean, SpinAverageBoundary.lean and SpinAveragedKMS.lean of the same
+  folder.
+
+2. The library google-deepmind/formal-papers-2023
+   (https://github.com/google-deepmind/formal-papers-2023), commit
+   4de92ca6c93f69c64c9e22e8cf327c4b46b90d00.
+
+- lean/HeisenbergDyson/GoldenThompson.lean adapts the proof of the inequality of
+  Golden and Thompson in its file
+  arxiv/2308.07014/Papers/arxiv_2308_07014/MatrixConcentration.lean. That file
+  names as its source: Nai-Hui Chia, Ching-Yi Lai, Han-Hsuan Lin, "Efficient
+  learning of t-doped stabilizer states with single-copy measurements",
+  arXiv:2308.07014, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
