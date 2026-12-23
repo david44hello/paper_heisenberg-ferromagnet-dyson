@@ -1,0 +1,31 @@
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "heisenberg_dyson"
+version = "0.3.0"
+defaultTargets = ["HeisenbergDyson", "RegistrySolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "HeisenbergDyson"
+
+[[lean_lib]]
+name = "HeisenbergFerromagnet"
+globs = ["HeisenbergFerromagnet.+"]
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.MathematicalPhysics.Heisenberg.+"]
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"

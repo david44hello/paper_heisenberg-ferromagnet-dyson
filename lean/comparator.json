@@ -1,0 +1,39 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HeisenbergDyson.spin_relations",
+    "HeisenbergDyson.pressure_exists",
+    "HeisenbergDyson.one_sided_derivatives",
+    "HeisenbergDyson.convex_in_beta",
+    "HeisenbergDyson.constants_positive",
+    "HeisenbergDyson.nearest_neighbor_constants",
+    "HeisenbergDyson.polylog_and_zeta",
+    "HeisenbergDyson.ideal_integrals_converge",
+    "HeisenbergDyson.theorem_1_1_free_energy",
+    "HeisenbergDyson.free_energy_at_sigma",
+    "HeisenbergDyson.dyson_correction",
+    "HeisenbergDyson.corollary_1_2_internal_energy",
+    "HeisenbergDyson.theorem_1_3_analyticity",
+    "HeisenbergDyson.theorem_1_3_magnetization",
+    "HeisenbergDyson.magnetization_at_sigma",
+    "HeisenbergDyson.theorem_1_3_susceptibility",
+    "HeisenbergDyson.susceptibility_dimension_three",
+    "HeisenbergDyson.susceptibility_dimension_four",
+    "HeisenbergDyson.susceptibility_two_terms_three",
+    "HeisenbergDyson.susceptibility_two_terms_four",
+    "HeisenbergDyson.theorem_1_4_and_corollary_1_5",
+    "HeisenbergDyson.theorem_1_4_spherical_law",
+    "HeisenbergDyson.theorem_1_4_ergodic_radius",
+    "HeisenbergDyson.ergodic_kms_state_exists",
+    "HeisenbergDyson.corollary_1_5_zeros",
+    "HeisenbergDyson.corollary_1_5_langevin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
