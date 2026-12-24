@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import HeisenbergDyson.Definitions
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Polynomial.Derivative
@@ -40,33 +41,12 @@ thermodynamic, analytic, and spherical-law theorems.
 
 /-! ## 1. Finite-Range Ferromagnetic Coupling and Ideal-Magnon Observables -/
 
-/-- A symmetric nonnegative finite-range ferromagnetic coupling `J : ℤ^d → [0, ∞)` on `ℤ^d`
-(`d ≥ 3`) with spin `S = S_twice / 2 ∈ {1/2, 1, 3/2, ...}` whose support generates `ℤ^d`
-(eq. (1.1)). -/
-structure FiniteRangeCoupling (d : ℕ) where
-  hd : 3 ≤ d
-  S_twice : ℕ
-  hS_pos : 0 < S_twice
-  support : Finset (Fin d → ℤ)
-  J : (Fin d → ℤ) → ℝ
-  hJ_nonneg : ∀ v, 0 ≤ J v
-  hJ_zero : J 0 = 0
-  hJ_symm : ∀ v, J (-v) = J v
-  hJ_support : ∀ v, v ∈ support ↔ 0 < J v
-  hJ_gen : AddSubgroup.closure (support : Set (Fin d → ℤ)) = ⊤
-
 namespace FiniteRangeCoupling
 
 variable {d : ℕ} (C : FiniteRangeCoupling d)
 
-/-- Spin quantum number `S = ℓ / 2 ∈ {1/2, 1, 3/2, ...}` (real division). -/
-noncomputable def spin : ℝ := (C.S_twice : ℝ) / 2
-
 /-- Slot multiplicity `ℓ = 2 S ∈ ℕ_{≥ 1}`. -/
 def slotMult : ℕ := C.S_twice
-
-/-- Total site coupling weight `w_site = ∑_{v ∈ A} J(v)`. -/
-noncomputable def wSite : ℝ := ∑ v ∈ C.support, C.J v
 
 /-- Interaction range `r_A = max_{v ∈ A} |v|_∞`. -/
 def range : ℕ :=
@@ -76,54 +56,14 @@ def range : ℕ :=
 noncomputable def cMin (hA : C.support.Nonempty) : ℝ :=
   (1 / 2 : ℝ) * (C.support.image C.J).min' (hA.image C.J)
 
-/-- Thermodynamic ground-state energy per site `e_0(S, J) = -(1/2) S^2 w_site` (eq. (1.3)). -/
-noncomputable def e₀ : ℝ := -(1 / 2 : ℝ) * C.spin ^ 2 * C.wSite
-
-/-- Real embedding of a lattice vector `v : Fin d → ℤ`. -/
-def vecReal (v : Fin d → ℤ) : Fin d → ℝ := fun j => (v j : ℝ)
-
-/-- One-magnon lattice dispersion `ε_{S,J}(k) = S ∑_{v ∈ A} J(v) (1 - cos(k · v))` (eq. (1.6)). -/
-noncomputable def dispersion (k : Fin d → ℝ) : ℝ :=
-  C.spin * ∑ v ∈ C.support, C.J v * (1 - Real.cos (∑ j : Fin d, k j * (v j : ℝ)))
-
-/-- Quadratic spin-stiffness matrix `D_{S,J} = (S/2) ∑_{v ∈ A} J(v) v vᵀ` (eq. (1.7)). -/
-noncomputable def stiffnessMatrix : Matrix (Fin d) (Fin d) ℝ :=
-  Matrix.of fun a b =>
-    (C.spin / 2) * ∑ v ∈ C.support, C.J v * (v a : ℝ) * (v b : ℝ)
-
 /-- Quartic dispersion form `Q(k) = (S/24) ∑_{v ∈ A} J(v) (k · v)^4` (eq. (7.18)). -/
 noncomputable def quarticForm (k : Fin d → ℝ) : ℝ :=
   (C.spin / 24) * ∑ v ∈ C.support, C.J v * (∑ j : Fin d, k j * (v j : ℝ)) ^ 4
 
-/-- Quartic lattice dispersion constant `γ_{S,J} = (S/32) ∑_{v ∈ A} J(v) (vᵀ D⁻¹ v)^2`
-(eq. (1.7)). -/
-noncomputable def quarticConst : ℝ :=
-  (C.spin / 32) * ∑ v ∈ C.support,
-    C.J v * (dotProduct (vecReal v) (C.stiffnessMatrix⁻¹.mulVec (vecReal v))) ^ 2
-
-/-- Gaussian prefactor `κ_{S,J} = ((4 π)^{d/2} √(det D_{S,J}))⁻¹` (eq. (1.10)). -/
-noncomputable def kappa : ℝ :=
-  ((4 * Real.pi) ^ ((d : ℝ) / 2) * Real.sqrt C.stiffnessMatrix.det)⁻¹
-
 end FiniteRangeCoupling
-
-/-- The `d`-dimensional Brillouin zone `[-π, π]^d`. -/
-def brillouinZone (d : ℕ) : Set (Fin d → ℝ) :=
-  Set.pi Set.univ fun _ => Set.Icc (-Real.pi) Real.pi
 
 /-- Capacity-comparison exponents `δ = 1/(100 d)` and `σ = δ/8 = 1/(800 d)` (eq. (1.11)). -/
 noncomputable def deltaExp (d : ℕ) : ℝ := 1 / (100 * (d : ℝ))
-
-noncomputable def sigmaExp (d : ℕ) : ℝ := 1 / (800 * (d : ℝ))
-
-/-- Real polylogarithm `Li_s(z) = ∑_{n ≥ 1} z^n / n^s` (convergent for `|z| < 1`, and at `z = 1`
-for `s > 1`). -/
-noncomputable def polylog (s z : ℝ) : ℝ :=
-  ∑' n : ℕ, z ^ (n + 1) / ((n + 1 : ℝ) ^ s)
-
-/-- Real Riemann zeta series `ζ(s) = ∑_{n ≥ 1} n^{-s}` (`s > 1`), coinciding with `polylog s 1`. -/
-noncomputable def zetaReal (s : ℝ) : ℝ :=
-  ∑' n : ℕ, ((n + 1 : ℝ) ^ s)⁻¹
 
 namespace FiniteRangeCoupling
 
@@ -134,17 +74,6 @@ noncomputable def heatKernelOrigin (t : ℝ) : ℝ :=
   (2 * Real.pi) ^ (-(d : ℝ)) *
     ∫ k in brillouinZone d, Real.exp (-t * C.dispersion k)
 
-/-- Full ideal-magnon lattice density `n_{S,J}^{sw}(β, h)` (eq. (1.8)). -/
-noncomputable def idealMagnonDensity (β h : ℝ) : ℝ :=
-  (2 * Real.pi) ^ (-(d : ℝ)) *
-    ∫ k in brillouinZone d, (Real.exp (β * (C.dispersion k + h)) - 1)⁻¹
-
-/-- Full ideal-magnon free energy density `f_{S,J}^{sw}(β, h)` (eq. (1.9)). -/
-noncomputable def idealFreeEnergy (β h : ℝ) : ℝ :=
-  C.e₀ - C.spin * h +
-    β⁻¹ * (2 * Real.pi) ^ (-(d : ℝ)) *
-      ∫ k in brillouinZone d, Real.log (1 - Real.exp (-β * (C.dispersion k + h)))
-
 /-- Shifted holomorphic spin-wave series `n(z)/z = ∑_{n ≥ 0} z^n p_{(n+1)β}^{site}(0)` on `ℂ`
 (Section 8.2, analytic at `z = 0` with value `p_β^{site}(0)`). -/
 noncomputable def shiftedSpinWaveSeries (β : ℝ) (z : ℂ) : ℂ :=
@@ -153,62 +82,6 @@ noncomputable def shiftedSpinWaveSeries (β : ℝ) (z : ℂ) : ℂ :=
 end FiniteRangeCoupling
 
 /-! ## 2. Canonical Concrete Couplings (`nn3D` and `cornerCounterexample3D`) -/
-
-/-- Signed standard basis vectors `± e_j` in `ℤ^d`. -/
-def signedBasisVec (d : ℕ) (j : Fin d) (s : Bool) : Fin d → ℤ :=
-  fun i => if i = j then (if s then 1 else -1) else 0
-
-/-- Support of the `3D` nearest-neighbor coupling `{±e_1, ±e_2, ±e_3}`. -/
-def nn3DSupport : Finset (Fin 3 → ℤ) :=
-  Finset.univ.biUnion fun j : Fin 3 =>
-    {signedBasisVec 3 j true, signedBasisVec 3 j false}
-
-/-- The three-dimensional nearest-neighbor isotropic Heisenberg ferromagnet of spin `S = S_twice/2`. -/
-noncomputable def nn3D (S_twice : ℕ) (hS : 0 < S_twice) : FiniteRangeCoupling 3 where
-  hd := le_rfl
-  S_twice := S_twice
-  hS_pos := hS
-  support := nn3DSupport
-  J := fun v => if v ∈ nn3DSupport then 1 else 0
-  hJ_nonneg := fun v => by split_ifs <;> norm_num
-  hJ_zero := by
-    have h0 : (0 : Fin 3 → ℤ) ∉ nn3DSupport := by decide
-    simp [h0]
-  hJ_symm := fun v => by
-    have hmem : (-v) ∈ nn3DSupport ↔ v ∈ nn3DSupport := by
-      simp only [nn3DSupport, Finset.mem_biUnion, Finset.mem_univ, true_and,
-        Finset.mem_insert, Finset.mem_singleton]
-      constructor
-      · rintro ⟨j, h | h⟩
-        · refine ⟨j, Or.inr ?_⟩
-          funext i; have := congr_fun h i; simp [signedBasisVec] at this ⊢
-          split_ifs at this ⊢ <;> omega
-        · refine ⟨j, Or.inl ?_⟩
-          funext i; have := congr_fun h i; simp [signedBasisVec] at this ⊢
-          split_ifs at this ⊢ <;> omega
-      · rintro ⟨j, h | h⟩
-        · refine ⟨j, Or.inr ?_⟩
-          funext i; have := congr_fun h i; simp [signedBasisVec] at this ⊢
-          split_ifs at this ⊢ <;> omega
-        · refine ⟨j, Or.inl ?_⟩
-          funext i; have := congr_fun h i; simp [signedBasisVec] at this ⊢
-          split_ifs at this ⊢ <;> omega
-    by_cases hv : v ∈ nn3DSupport
-    · simp [hv, hmem.mpr hv]
-    · simp [hv, mt hmem.mp hv]
-  hJ_support := fun v => by
-    by_cases hv : v ∈ nn3DSupport <;> simp [hv]
-  hJ_gen := by
-    rw [eq_top_iff]
-    intro v _
-    have hbasis : ∀ j : Fin 3, signedBasisVec 3 j true ∈
-        AddSubgroup.closure (nn3DSupport : Set (Fin 3 → ℤ)) := fun j =>
-      AddSubgroup.subset_closure (by simp [nn3DSupport]; exact ⟨j, Or.inl rfl⟩)
-    have hv : v = ∑ j : Fin 3, v j • signedBasisVec 3 j true := by
-      funext i
-      simp [signedBasisVec]
-    rw [hv]
-    exact AddSubgroup.sum_mem _ fun j _ => AddSubgroup.zsmul_mem _ (hbasis j) (v j)
 
 /-- The three unimodular generators `(1,-1,0)`, `(1,-2,0)`, `(1,0,-1)` of Section 9.6. -/
 def cornerGen1 : Fin 3 → ℤ := ![1, -1, 0]
@@ -321,9 +194,6 @@ noncomputable def schurReturn {B : Type*} [Fintype B] [DecidableEq B]
 noncomputable def dampedEnergy {α : Type*} [Fintype α] (U : Matrix α α ℝ) (z : ℝ) (y : α → ℝ) : ℝ :=
   dotProduct y ((1 - z • U).mulVec y)
 
-/-- Torus site type `(ℤ / L ℤ)^d`. -/
-abbrev TorusSite (d L : ℕ) := Fin d → ZMod L
-
 /-- One-magnon torus Hamiltonian on `(ℤ / L ℤ)^d` formed as the sum over all unordered bonds
 `(1/2) ∑_{x, v ∈ A} S J(v) (|x⟩ - |x+v⟩)(⟨x| - ⟨x+v|)`, acting on `ψ : TorusSite d L → ℂ`
 by `(H_1 ψ)(x) = S ∑_{v ∈ A} J(v) (ψ(x) - ψ(x + v))` (Section 8.1, eq. (8.6)). -/
@@ -395,21 +265,6 @@ noncomputable def coreCompleteLaplacian {d : ℕ} (ℓ : ℕ)
     Matrix (Collar × Fin ℓ) (Collar × Fin ℓ) ℝ :=
   graphLaplacian fun p q =>
     if p.1.1 ∈ Core ∧ q.1.1 ∈ Core then (1 : ℝ) else 0
-
-/-- Scaled spherical partition function limit `Φ(m, t) = sinh(m t) / (m t)` with `Φ(m, 0) = 1`
-(eq. (10.2)). -/
-noncomputable def sinhSinc (m : ℝ) (t : ℂ) : ℂ :=
-  if t = 0 then 1 else Complex.sinh ((m : ℂ) * t) / ((m : ℂ) * t)
-
-/-- Langevin magnetization function `L(m, ξ) = m coth(m ξ) - 1/ξ` with removable value `0` at `0`
-(eq. (1.23)). -/
-noncomputable def langevinMag (m ξ : ℝ) : ℝ :=
-  if ξ = 0 then 0 else m * (Real.cosh (m * ξ) / Real.sinh (m * ξ)) - ξ⁻¹
-
-/-- Langevin susceptibility function `L'(m, ξ) = 1/ξ^2 - m^2 / sinh^2(m ξ)` with removable value
-`m^2 / 3` at `0` (eq. (1.23)). -/
-noncomputable def langevinSusc (m ξ : ℝ) : ℝ :=
-  if ξ = 0 then m ^ 2 / 3 else (ξ ^ 2)⁻¹ - m ^ 2 / (Real.sinh (m * ξ)) ^ 2
 
 /-! ## 4. Typed Bridge Structures (Honest Separation of Unconditional vs Conditional Inputs) -/
 

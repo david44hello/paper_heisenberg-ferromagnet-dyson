@@ -1,0 +1,316 @@
+version: v0.4
+project:
+  name: >-
+    Dyson's free-energy correction for quantum Heisenberg ferromagnets
+  description: >-
+    Theorems on the isotropic quantum Heisenberg ferromagnet on the lattice Z^d at low temperature, for every
+    dimension d >= 3, every spin S = 1/2, 1, 3/2, ... and every symmetric ferromagnetic coupling of finite range with
+    J(0) = 0 whose support generates the lattice. (1) The free energy per site has the two terms of independent magnons in powers of the temperature,
+    uniformly in the magnetic field h >= 0, and differs from the free energy of the ideal magnon gas by
+    O(exp(-2 beta h) beta^(-(d+4)/2 - s)) for every 0 < s < 1/(800 d). In dimension 3 this contains the T^(7/2) term that
+    Dyson predicted in 1956. (2) The leading term of the internal energy at zero field. (3) The pressure is real-analytic in positive
+    fields, and the magnetization has two terms uniformly in the field h >= 0. For h > 0 the longitudinal
+    susceptibility has two terms with an error that grows for small fields. Both terms are larger than the error if
+    beta is large and 1 - exp(-beta h) >= beta^(-a), 0 < a < 1/(800 d). For
+    beta^(-a) <= beta h <= 1 this gives kappa sqrt(pi)/(beta sqrt(h)) + O(beta^(-1/2)) in dimension 3 and
+    kappa log(1/(beta h))/beta + O(1/beta) in dimension 4, with the constant kappa of (1.10). For small beta h the
+    first term is the leading one. (4) In the limit of large even tori the moments of the mean spin at zero field are those of the
+    uniform law on a sphere whose radius is the spontaneous magnetization m, and in every ergodic equilibrium state at
+    zero field the mean spin has length m. (5) The first Lee-Yang zeros of large even tori at the scale of the inverse volume, and the crossover of the
+    magnetization at this scale. All theorems are proved for the model itself, without a hypothesis from the literature.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, cond-mat.stat-mech]
+  msc2020: [82B10, 82B20, 82D40, 60K35, 82B26]
+sources:
+- title: "Dyson's (1956) Free-Energy Correction Holds for Quantum Heisenberg Ferromagnets"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25316904"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25316904
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization covers Theorems 1.1, 1.3 and 1.4 and Corollaries 1.2 and 1.5. The numbers
+    of theorems and equations are those of version 2 (doi:10.5281/zenodo.25542514).
+- title: "Spontaneous magnetization in the quantum Heisenberg ferromagnet"
+  authors: [OpenAI]
+  id: "openai/math"
+  type: paper
+  location: https://github.com/openai/math
+  relationship: background
+  note: >-
+    September 24, 2026. Long-range order for nearest neighbors in all dimensions d >= 3. The paper adapts its method to
+    couplings of finite range, and the proofs of these steps are part of this library.
+- title: "Thermodynamic behavior of an ideal ferromagnet"
+  authors: [F. J. Dyson]
+  id: "Phys. Rev. 102, 1230"
+  type: paper
+  location: https://doi.org/10.1103/PhysRev.102.1230
+  relationship: background
+  note: >-
+    Physical Review 102 (1956), 1230-1244. The prediction of the first corrections to the free energy and the
+    magnetization, which is proved here.
+related_formalizations:
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/MathematicalPhysics/Heisenberg
+  relationship: builds-on
+  note: >-
+    The Lean proof of long-range order for the nearest-neighbor model. 127 of its files are in the folder OAI. They give
+    the algebra of quasi-local observables and its states, the exchange representation, and estimates for random walks.
+- id: https://github.com/google-deepmind/formal-papers-2023/tree/4de92ca6c93f69c64c9e22e8cf327c4b46b90d00/arxiv/2308.07014
+  relationship: builds-on
+  note: >-
+    A Lean proof of the inequality of Golden and Thompson. The file GoldenThompson.lean adapts it.
+- id: https://github.com/david44hello/paper_heisenberg-ferromagnet-dyson/tree/v2/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper. Their main theorems had facts about the Gibbs states as
+    inputs. The present library proves these facts.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Dyson's free-energy correction for quantum Heisenberg ferromagnets
+  abstract: >-
+    Machine-checked proofs of the low-temperature expansion of the quantum Heisenberg ferromagnet for all dimensions d >= 3,
+    all spins S = 1/2, 1, 3/2, ... and all symmetric ferromagnetic couplings of finite range that generate the lattice: two terms of the free
+    energy and of the magnetization, uniformly in the field h >= 0, with Dyson's correction of 1956, and two terms of the
+    longitudinal susceptibility for h > 0.
+    Also proved are the leading term of the internal energy, analyticity in positive fields, the spherical law of the
+    magnetization at zero field in the limit of large even tori, the length of the mean spin in ergodic equilibrium states at zero field, the first Lee-Yang zeros and the
+    crossover at the scale of the inverse volume. No result of the literature is a hypothesis.
+status:
+  scope: >-
+    The compared theorems state Theorems 1.1, 1.3 and 1.4 and Corollaries 1.2 and 1.5, the facts of Section 1.1, and the
+    formulas for dimensions 3 and 4 in the text. One more theorem, which the paper does not state, says that ergodic KMS
+    states exist. The lemmas and propositions of Sections 2 to 10 are not all stated one by one. Where a proof takes
+    another way, they are not needed. RegistryChallenge.lean has one open proof for each compared theorem. No other file
+    has open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The theorems say that thresholds for beta and constants exist, and give no numbers. The exchange loops live on a time
+    mesh and not in continuous time. In three places of Section 9 the proof takes another way than the paper, see
+    WHAT_TO_READ.md. For dimension 4 the leading term of the susceptibility has the error O(1/beta), which the paper does
+    not print. The zeros are counted from 0.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HeisenbergDyson
+  statements:
+  - source: "Theorem 1.1, (1.12) to (1.14)"
+    lean: HeisenbergDyson.theorem_1_1_free_energy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is beta0 such that for every 0 < sigma' < sigma = 1/(800 d) there is a constant K with
+      the three bounds for all beta >= beta0 and all h >= 0: (1.12) against the free energy of the
+      ideal magnon gas with the factor z^2, (1.13) the two terms with polylogarithms with the factor
+      z, and (1.14) the case h = 0. The limit that defines the free energy exists by
+      pressure_exists.
+  - source: "Dyson's correction in three dimensions, display after (1.14)"
+    lean: HeisenbergDyson.dyson_correction
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For nearest neighbors in dimension 3 with J = 1 and every spin S: f(beta, 0) = -3 S^2 -
+      zeta(5/2) / (8 pi^(3/2) S^(3/2)) beta^(-5/2) - 3 zeta(7/2) / (128 pi^(3/2) S^(5/2))
+      beta^(-7/2) + O(beta^(-7/2 - sigma')) for 0 < sigma' < 1/2400 and large beta.
+  - source: "(1.13) at the exponent sigma, remark after Theorem 1.1"
+    lean: HeisenbergDyson.free_energy_at_sigma
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For large beta: the two-term expansion of the free energy with the error K z beta^(-(d+4)/2 -
+      sigma), uniformly in h >= 0.
+  - source: "Corollary 1.2, (1.15)"
+    lean: HeisenbergDyson.corollary_1_2_internal_energy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For large beta both one-sided derivatives of beta f(beta, 0) exist and satisfy (1.15).
+  - source: "Theorem 1.3 (1)"
+    lean: HeisenbergDyson.theorem_1_3_analyticity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every beta > 0 the pressure is real-analytic for h > 0, and its derivative in h, as a
+      function of z = exp(-beta h), extends holomorphically to the open unit disc.
+  - source: "Theorem 1.3 (2), (1.16) to (1.18)"
+    lean: HeisenbergDyson.theorem_1_3_magnetization
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is beta0 such that for every 0 < sigma' < sigma there is a constant K with the three
+      bounds for all beta >= beta0 and all h >= 0. At h = 0 the magnetization is the right
+      derivative of the pressure.
+  - source: "(1.17) at the exponent sigma, remark after Theorem 1.1"
+    lean: HeisenbergDyson.magnetization_at_sigma
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For large beta: the two-term expansion of the magnetization with the error K z beta^(-(d+2)/2
+      - sigma), uniformly in h >= 0.
+  - source: "Theorem 1.3 (3), (1.19)"
+    lean: HeisenbergDyson.theorem_1_3_susceptibility
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The two terms of the longitudinal susceptibility with the printed error for all beta >= beta0
+      and h > 0, and the remainder o(z beta^(-d/2)), uniformly for 1 - exp(-beta h) >= beta^(-a)
+      with 0 < a < sigma.
+  - source: "The susceptibility in dimension 3, text after (1.19)"
+    lean: HeisenbergDyson.susceptibility_dimension_three
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      chi = kappa sqrt(pi) / (beta sqrt(h)) + O(beta^(-1/2)) for 0 < a < sigma, large beta and
+      beta^(-a) <= beta h <= 1.
+  - source: "The susceptibility in dimension 4, abstract and text after (1.19)"
+    lean: HeisenbergDyson.susceptibility_dimension_four
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      chi = kappa beta^(-1) log(1/(beta h)) + O(1/beta) for 0 < a < sigma, large beta and beta^(-a)
+      <= beta h <= 1. The paper prints no error for this term.
+  - source: "Both terms of (1.19) in dimension 3, text after (1.19)"
+    lean: HeisenbergDyson.susceptibility_two_terms_three
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      chi = kappa beta^(-1/2) Li_(1/2)(z) + kappa gamma beta^(-3/2) Li_(3/2)(z) + o(beta^(-3/2)) for
+      0 < a < sigma, uniformly for beta^(-a) <= beta h <= 1, z = exp(-beta h).
+  - source: "Both terms of (1.19) in dimension 4, text after (1.19)"
+    lean: HeisenbergDyson.susceptibility_two_terms_four
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      chi = -kappa beta^(-1) log(1 - z) + kappa gamma beta^(-2) Li_2(z) + o(beta^(-2)) for 0 < a <
+      sigma, uniformly for beta^(-a) <= beta h <= 1, z = exp(-beta h).
+  - source: "Theorem 1.4 and Corollary 1.5 with one beta0"
+    lean: HeisenbergDyson.theorem_1_4_and_corollary_1_5
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is one beta0 such that for every beta >= beta0 the spherical law, the ergodic radius,
+      the zeros and the Langevin crossover hold.
+  - source: "Theorem 1.4 (1), (1.20)"
+    lean: HeisenbergDyson.theorem_1_4_spherical_law
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For all large beta the magnetization m is positive, and at zero field on even tori every
+      moment of the mean spin in the direction of a unit vector converges to the moment of the
+      uniform law on the sphere of radius m.
+  - source: "Theorem 1.4 (2), (1.21)"
+    lean: HeisenbergDyson.theorem_1_4_ergodic_radius
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The dynamics of the cubes converges at every quasi-local observable. For all large beta every
+      ergodic KMS state at zero field has a mean spin of length m.
+  - source: "Corollary 1.5 (1), (1.22)"
+    lean: HeisenbergDyson.corollary_1_5_zeros
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For all large beta m is positive, and the scaled partition ratio converges to sinh(m t)/(m t)
+      locally uniformly on the complex plane. For every K and all large even L the K pairs of zeros
+      closest to the origin are simple and imaginary, with the asymptotics (1.22), and every other
+      zero is farther away.
+  - source: "Corollary 1.5 (2), (1.23)"
+    lean: HeisenbergDyson.corollary_1_5_langevin
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For all large beta m is positive, and both limits (1.23) hold locally uniformly, also at xi =
+      0. For the moments in the direction of a unit vector: the tilted moments converge locally
+      uniformly, and for fields h_L > 0 with h_L -> 0 and beta V h_L -> infinity the moments
+      converge to those of the point m e_3.
+  - source: "The spin matrices, before (1.2)"
+    lean: HeisenbergDyson.spin_relations
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The three commutators and S.S = S(S+1) for the matrices of spin S.
+  - source: "The pressure, text after (1.4) and (1.5)"
+    lean: HeisenbergDyson.pressure_exists
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The limit (1.4) exists for all beta > 0 and all real h. The pressure is even, convex and
+      Lipschitz in h with the constant S, and has a right derivative at h = 0.
+  - source: "The one-sided derivatives in the field, text around (1.5)"
+    lean: HeisenbergDyson.one_sided_derivatives
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every beta > 0 they exist at every real h. At h = 0 the right derivative is m(beta) and
+      the left derivative is -m(beta).
+  - source: "Convexity in beta, text before Corollary 1.2"
+    lean: HeisenbergDyson.convex_in_beta
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      beta -> -beta f(beta, 0) is convex for beta > 0.
+  - source: "(1.7) and (1.10), the constants"
+    lean: HeisenbergDyson.constants_positive
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      D is positive definite, gamma > 0 and kappa > 0.
+  - source: "The constants for nearest neighbors in dimension 3, text after (1.14)"
+    lean: HeisenbergDyson.nearest_neighbor_constants
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      e_0 = -3 S^2, D = S I, kappa = (4 pi S)^(-3/2) = 1/(8 pi^(3/2) S^(3/2)) and gamma = 3/(16 S)
+      for J = 1.
+  - source: "The polylogarithm, before (1.10)"
+    lean: HeisenbergDyson.polylog_and_zeta
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The series converges for 0 <= z < 1, and at z = 1 for s > 1, where its value is Riemann's zeta
+      function.
+  - source: "The integrals (1.8) and (1.9), text after (1.9)"
+    lean: HeisenbergDyson.ideal_integrals_converge
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Both integrals converge for beta > 0 and h >= 0, also at h = 0.
+  - source: "Not printed: ergodic KMS states exist"
+    lean: HeisenbergDyson.ergodic_kms_state_exists
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every beta > 0 there is an ergodic KMS state for the Hamiltonian of the paper, so Theorem
+      1.4 (2) speaks about states that exist.
