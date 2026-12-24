@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 17:18:49 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `abc78b8381405d4f312266fa80e49aeb62cc8cd8d8bfa0534833bccc2760008b`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 17:18:43 UTC** (signed by DigiCert, serial `0x8ECB4526083637D5C9F28599EE6CA28D`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 17:18 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981465 at 2026-12-24 19:41:33 UTC** (block hash `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `abc78b8381405d4f312266fa80e49aeb62cc8cd8d8bfa0534833bccc2760008b`) at **`2026-12-24 17:18:43 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `heisenberg_ferromagnet_dyson_v4.pdf.tsr` certifies `heisenberg_ferromagnet_dyson_v4.pdf` (SHA-256 `d3d3d994009a4d027e823c0ca2739f6973d22b145d3ecfd4a9a924819d4258ba`) at **`2026-12-24 17:18:43 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `abc78b8381405d4f312266fa80e49aeb62cc8cd8d8bfa0534833bccc2760008b`) — **Pending Bitcoin confirmation — submitted 2026-12-24 17:18 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `heisenberg_ferromagnet_dyson_v4.pdf.ots` certifies `heisenberg_ferromagnet_dyson_v4.pdf` (SHA-256 `d3d3d994009a4d027e823c0ca2739f6973d22b145d3ecfd4a9a924819d4258ba`) — **Pending Bitcoin confirmation — submitted 2026-12-24 17:18 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `abc78b8381405d4f312266fa80e49aeb62cc8cd8d8bfa0534833bccc2760008b`) — **Confirmed in Bitcoin block #981465 at `2026-12-24 19:41:33 UTC`** (block `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`).
+- **OpenTimestamps (`.ots`):** `heisenberg_ferromagnet_dyson_v4.pdf.ots` certifies `heisenberg_ferromagnet_dyson_v4.pdf` (SHA-256 `d3d3d994009a4d027e823c0ca2739f6973d22b145d3ecfd4a9a924819d4258ba`) — **Confirmed in Bitcoin block #981465 at `2026-12-24 19:41:33 UTC`** (block `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25607609
